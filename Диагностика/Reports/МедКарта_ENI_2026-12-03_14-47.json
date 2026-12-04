@@ -1,0 +1,531 @@
+﻿{
+    "Timestamp":  {
+                      "value":  "\/Date(1796284071852)\/",
+                      "DisplayHint":  2,
+                      "DateTime":  "3 декабря 2026 г. 14:47:51"
+                  },
+    "DurationSec":  9.9,
+    "Computer":  {
+                     "Name":  "ENI",
+                     "User":  "eni\\enich",
+                     "Domain":  "WORKGROUP",
+                     "Manufacturer":  "THUNDEROBOT",
+                     "Model":  "911MT",
+                     "Serial":  "Not Applicable",
+                     "Bios":  "1.07.08TQLM5",
+                     "OS":  "Майкрософт Windows 11 Домашняя",
+                     "Version":  "10.0.26300",
+                     "Build":  "26300",
+                     "Architecture":  "64-разрядная",
+                     "InstallDate":  "11.08.2026",
+                     "BootTime":  "13.11.2026 15:47",
+                     "UptimeHours":  479,
+                     "CpuName":  "12th Gen Intel(R) Core(TM) i5-12450H",
+                     "Cores":  8,
+                     "Threads":  12,
+                     "TotalRamGB":  15.7,
+                     "FreeRamGB":  4.6,
+                     "IsRemote":  false
+                 },
+    "Score":  90,
+    "Status":  "Хорошее состояние",
+    "StatusKind":  "ok",
+    "Summary":  "Выявлено  отклонений. Смотрите диагноз и рецепты ниже.",
+    "Categories":  [
+                       {
+                           "Key":  "cpu",
+                           "Title":  "Процессор",
+                           "Score":  92,
+                           "Weight":  10,
+                           "Note":  "Загрузка 23%, 8 ядер"
+                       },
+                       {
+                           "Key":  "ram",
+                           "Title":  "Память",
+                           "Score":  80,
+                           "Weight":  15,
+                           "Note":  "4,6 ГБ свободно из 15.7 ГБ"
+                       },
+                       {
+                           "Key":  "disk",
+                           "Title":  "Диски",
+                           "Score":  100,
+                           "Weight":  20,
+                           "Note":  "Свободно от 49% на дисках"
+                       },
+                       {
+                           "Key":  "network",
+                           "Title":  "Сеть",
+                           "Score":  100,
+                           "Weight":  15,
+                           "Note":  "Сеть и интернет доступны"
+                       },
+                       {
+                           "Key":  "services",
+                           "Title":  "Службы",
+                           "Score":  96,
+                           "Weight":  15,
+                           "Note":  "6 из 6 критичных служб работают"
+                       },
+                       {
+                           "Key":  "security",
+                           "Title":  "Безопасность",
+                           "Score":  100,
+                           "Weight":  10,
+                           "Note":  "Защита в реальном времени включена"
+                       },
+                       {
+                           "Key":  "os",
+                           "Title":  "Система",
+                           "Score":  70,
+                           "Weight":  10,
+                           "Note":  "Ожидает перезагрузки"
+                       },
+                       {
+                           "Key":  "events",
+                           "Title":  "События",
+                           "Score":  50,
+                           "Weight":  5,
+                           "Note":  "0 критич. / 31 ошибок за 24 ч"
+                       }
+                   ],
+    "Vitals":  [
+                   {
+                       "Key":  "cpu",
+                       "Title":  "Процессор",
+                       "Value":  "23%",
+                       "Sub":  "8 ядер / 12 потоков",
+                       "Score":  92,
+                       "Kind":  "ok",
+                       "Glyph":  59728
+                   },
+                   {
+                       "Key":  "ram",
+                       "Title":  "Память",
+                       "Value":  "71%",
+                       "Sub":  "4,6 из 15.7 ГБ свободно",
+                       "Score":  80,
+                       "Kind":  "ok",
+                       "Glyph":  59865
+                   },
+                   {
+                       "Key":  "disk",
+                       "Title":  "Диск C:",
+                       "Value":  "231,4 ГБ",
+                       "Sub":  "свободно · 49%",
+                       "Score":  100,
+                       "Kind":  "ok",
+                       "Glyph":  60834
+                   },
+                   {
+                       "Key":  "net",
+                       "Title":  "Сеть",
+                       "Value":  "Онлайн",
+                       "Sub":  "шлюз, DNS, интернет",
+                       "Score":  100,
+                       "Kind":  "ok",
+                       "Glyph":  59752
+                   },
+                   {
+                       "Key":  "svc",
+                       "Title":  "Службы",
+                       "Value":  "6/6",
+                       "Sub":  "критичных служб работают",
+                       "Score":  96,
+                       "Kind":  "ok",
+                       "Glyph":  59893
+                   },
+                   {
+                       "Key":  "sec",
+                       "Title":  "Защита",
+                       "Value":  "Активна",
+                       "Sub":  "брандмауэр 3/3",
+                       "Score":  100,
+                       "Kind":  "ok",
+                       "Glyph":  59928
+                   }
+               ],
+    "Problems":  [
+                     {
+                         "Severity":  "info",
+                         "Title":  "Требуется перезагрузка",
+                         "Detail":  "Есть незавершённые обновления системы",
+                         "Advice":  "Перезагрузите компьютер, чтобы завершить установку."
+                     }
+                 ],
+    "Recommendations":  [
+                            "Перезагрузите компьютер, чтобы завершить установку.",
+                            "Компьютер здоров. Плановое обслуживание можно проводить по расписанию."
+                        ],
+    "Disks":  [
+                  {
+                      "Drive":  "C:",
+                      "Label":  "Локальный диск",
+                      "TotalGB":  475.9,
+                      "FreeGB":  231.4,
+                      "UsedPct":  51,
+                      "FreePct":  49,
+                      "FileSystem":  "NTFS",
+                      "IsSystem":  true
+                  }
+              ],
+    "SystemDisk":  {
+                       "Drive":  "C:",
+                       "Label":  "Локальный диск",
+                       "TotalGB":  475.9,
+                       "FreeGB":  231.4,
+                       "UsedPct":  51,
+                       "FreePct":  49,
+                       "FileSystem":  "NTFS",
+                       "IsSystem":  true
+                   },
+    "Network":  {
+                    "Gateway":  "172.168.11.1",
+                    "Ip":  "172.168.11.94",
+                    "Dns":  [
+                                "172.168.11.1",
+                                "1.0.0.1"
+                            ],
+                    "Adapter":  "Беспроводная сеть",
+                    "LinkSpeed":  "650 Мбит/с",
+                    "PingMs":  0,
+                    "Proxy":  "Не используется",
+                    "GatewayOk":  true,
+                    "DnsOk":  true,
+                    "InternetOk":  true,
+                    "Checks":  [
+                                   {
+                                       "Name":  "Шлюз по умолчанию",
+                                       "State":  "ok",
+                                       "Value":  "172.168.11.1",
+                                       "Hint":  "0 мс"
+                                   },
+                                   {
+                                       "Name":  "DNS-разрешение",
+                                       "State":  "ok",
+                                       "Value":  "172.168.11.1, 1.0.0.1",
+                                       "Hint":  "Проверка имени ya.ru"
+                                   },
+                                   {
+                                       "Name":  "Доступ в интернет",
+                                       "State":  "ok",
+                                       "Value":  "доступен",
+                                       "Hint":  "ICMP 8.8.8.8 / TCP 1.1.1.1:443"
+                                   },
+                                   {
+                                       "Name":  "Прокси-сервер",
+                                       "State":  "ok",
+                                       "Value":  "Не используется",
+                                       "Hint":  ""
+                                   }
+                               ],
+                    "IsRemote":  false
+                },
+    "Services":  [
+                     {
+                         "Name":  "Spooler",
+                         "Display":  "Диспетчер печати",
+                         "Status":  "Running",
+                         "Running":  true,
+                         "StartType":  "Auto",
+                         "Critical":  true,
+                         "Exists":  true
+                     },
+                     {
+                         "Name":  "Dnscache",
+                         "Display":  "DNS-клиент",
+                         "Status":  "Running",
+                         "Running":  true,
+                         "StartType":  "Auto",
+                         "Critical":  true,
+                         "Exists":  true
+                     },
+                     {
+                         "Name":  "Dhcp",
+                         "Display":  "DHCP-клиент",
+                         "Status":  "Running",
+                         "Running":  true,
+                         "StartType":  "Auto",
+                         "Critical":  true,
+                         "Exists":  true
+                     },
+                     {
+                         "Name":  "LanmanWorkstation",
+                         "Display":  "Рабочая станция",
+                         "Status":  "Running",
+                         "Running":  true,
+                         "StartType":  "Auto",
+                         "Critical":  true,
+                         "Exists":  true
+                     },
+                     {
+                         "Name":  "Winmgmt",
+                         "Display":  "Инструментарий WMI",
+                         "Status":  "Running",
+                         "Running":  true,
+                         "StartType":  "Auto",
+                         "Critical":  true,
+                         "Exists":  true
+                     },
+                     {
+                         "Name":  "EventLog",
+                         "Display":  "Журнал событий Windows",
+                         "Status":  "Running",
+                         "Running":  true,
+                         "StartType":  "Auto",
+                         "Critical":  true,
+                         "Exists":  true
+                     },
+                     {
+                         "Name":  "BITS",
+                         "Display":  "Фоновая интеллектуальная передача",
+                         "Status":  "Running",
+                         "Running":  true,
+                         "StartType":  "Auto",
+                         "Critical":  false,
+                         "Exists":  true
+                     },
+                     {
+                         "Name":  "wuauserv",
+                         "Display":  "Центр обновления Windows",
+                         "Status":  "Stopped",
+                         "Running":  false,
+                         "StartType":  "Manual",
+                         "Critical":  false,
+                         "Exists":  true
+                     },
+                     {
+                         "Name":  "WinDefend",
+                         "Display":  "Защитник Windows",
+                         "Status":  "Running",
+                         "Running":  true,
+                         "StartType":  "Auto",
+                         "Critical":  false,
+                         "Exists":  true
+                     },
+                     {
+                         "Name":  "CcmExec",
+                         "Display":  "SCCM-клиент",
+                         "Status":  "Отсутствует",
+                         "Running":  false,
+                         "StartType":  "—",
+                         "Critical":  false,
+                         "Exists":  false
+                     },
+                     {
+                         "Name":  "Themes",
+                         "Display":  "Темы",
+                         "Status":  "Running",
+                         "Running":  true,
+                         "StartType":  "Auto",
+                         "Critical":  false,
+                         "Exists":  true
+                     },
+                     {
+                         "Name":  "AudioSrv",
+                         "Display":  "Аудиосистема",
+                         "Status":  "Running",
+                         "Running":  true,
+                         "StartType":  "Auto",
+                         "Critical":  false,
+                         "Exists":  true
+                     }
+                 ],
+    "Sccm":  {
+                 "Installed":  false,
+                 "ServiceStatus":  "Отсутствует",
+                 "ClientVersion":  "—",
+                 "SiteCode":  "—",
+                 "Available":  true
+             },
+    "Print":  {
+                  "Printers":  [
+                                   {
+                                       "Name":  "Microsoft Print to PDF",
+                                       "Driver":  "Microsoft Print To PDF",
+                                       "Port":  "PORTPROMPT:",
+                                       "Status":  "Normal",
+                                       "Default":  false
+                                   },
+                                   {
+                                       "Name":  "Fax",
+                                       "Driver":  "Microsoft Shared Fax Driver",
+                                       "Port":  "SHRFAX:",
+                                       "Status":  "Normal",
+                                       "Default":  false
+                                   },
+                                   {
+                                       "Name":  "EPSON L3250 Series",
+                                       "Driver":  "EPSON L3250 Series",
+                                       "Port":  "EP05B897:L3250 SERIES",
+                                       "Status":  "Normal",
+                                       "Default":  false
+                                   }
+                               ],
+                  "Jobs":  0,
+                  "SpoolerState":  "Running",
+                  "QueueFiles":  0,
+                  "QueueSizeMB":  0
+              },
+    "Security":  {
+                     "DefenderEnabled":  true,
+                     "RealTime":  true,
+                     "SignatureAge":  0,
+                     "Signature":  "1.463.577.0",
+                     "FirewallDomain":  true,
+                     "FirewallPrivate":  true,
+                     "FirewallPublic":  true,
+                     "AvProducts":  [
+                                        "Windows Defender"
+                                    ],
+                     "Checks":  [
+                                    {
+                                        "Name":  "Защитник Windows",
+                                        "State":  "ok",
+                                        "Value":  "включён",
+                                        "Hint":  ""
+                                    },
+                                    {
+                                        "Name":  "Защита в реальном времени",
+                                        "State":  "ok",
+                                        "Value":  "активна",
+                                        "Hint":  ""
+                                    },
+                                    {
+                                        "Name":  "Актуальность баз",
+                                        "State":  "ok",
+                                        "Value":  "0 дн.",
+                                        "Hint":  "Норма — не более 7 дней"
+                                    },
+                                    {
+                                        "Name":  "Брандмауэр Windows",
+                                        "State":  "ok",
+                                        "Value":  "3 из 3 профилей",
+                                        "Hint":  "Домен / частный / публичный"
+                                    }
+                                ]
+                 },
+    "OsHealth":  {
+                     "WmiOk":  true,
+                     "PendingReboot":  true,
+                     "CbsErrors":  0,
+                     "UptimeDays":  20,
+                     "SmartStatus":  "Исправно",
+                     "Checks":  [
+                                    {
+                                        "Name":  "Инструментарий WMI",
+                                        "State":  "ok",
+                                        "Value":  "отвечает",
+                                        "Hint":  ""
+                                    },
+                                    {
+                                        "Name":  "SMART-статус дисков",
+                                        "State":  "ok",
+                                        "Value":  "Исправно",
+                                        "Hint":  ""
+                                    },
+                                    {
+                                        "Name":  "Ожидание перезагрузки",
+                                        "State":  "warn",
+                                        "Value":  "требуется перезагрузка",
+                                        "Hint":  ""
+                                    },
+                                    {
+                                        "Name":  "Ошибки CBS за сеанс",
+                                        "State":  "ok",
+                                        "Value":  "0",
+                                        "Hint":  "Хвост журнала CBS.log"
+                                    },
+                                    {
+                                        "Name":  "Время работы",
+                                        "State":  "ok",
+                                        "Value":  "20 дн.",
+                                        "Hint":  "Рекомендуется перезагрузка раз в 1–2 недели"
+                                    }
+                                ],
+                     "DismState":  "notrun"
+                 },
+    "Events":  {
+                   "Total":  31,
+                   "Critical":  0,
+                   "Error":  31,
+                   "ByHour":  {
+                                  "value":  [
+                                                0,
+                                                0,
+                                                0,
+                                                0,
+                                                0,
+                                                0,
+                                                0,
+                                                0,
+                                                0,
+                                                8,
+                                                0,
+                                                0,
+                                                0,
+                                                0,
+                                                0,
+                                                14,
+                                                3,
+                                                2,
+                                                3,
+                                                0,
+                                                0,
+                                                1,
+                                                0,
+                                                0
+                                            ],
+                                  "Count":  24
+                              },
+                   "Top":  [
+                               {
+                                   "Source":  "Microsoft-Windows-TPM-WMI",
+                                   "Count":  18
+                               },
+                               {
+                                   "Source":  "Microsoft-Windows-WindowsUpdateClient",
+                                   "Count":  6
+                               },
+                               {
+                                   "Source":  "Microsoft-Windows-BitLocker-Driver",
+                                   "Count":  6
+                               },
+                               {
+                                   "Source":  "Microsoft-Windows-DistributedCOM",
+                                   "Count":  1
+                               }
+                           ],
+                   "Available":  true
+               },
+    "Processes":  [
+                      {
+                          "Name":  "Memory Compression",
+                          "MemMB":  895
+                      },
+                      {
+                          "Name":  "opera",
+                          "MemMB":  575
+                      },
+                      {
+                          "Name":  "explorer",
+                          "MemMB":  494
+                      },
+                      {
+                          "Name":  "MsMpEng",
+                          "MemMB":  457
+                      },
+                      {
+                          "Name":  "opencode-cli",
+                          "MemMB":  386
+                      },
+                      {
+                          "Name":  "opera",
+                          "MemMB":  356
+                      }
+                  ],
+    "Errors":  [
+
+               ],
+    "IsRemote":  false
+}

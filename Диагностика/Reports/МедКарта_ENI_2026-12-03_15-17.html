@@ -1,0 +1,235 @@
+﻿<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МедКарта АРМ — ENI</title>
+<style>
+:root{
+  --bg:#EEF2F8; --card:#FFFFFF; --text:#16202C; --muted:#63748B; --line:#E2E9F3;
+  --accent:#2368D8; --accent-soft:#EAF1FD; --ok:#159A6B; --warn:#C98207; --bad:#D24545;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI','Inter',system-ui,-apple-system,Arial,sans-serif;font-size:14px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 24px 56px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#0E2A57 0%,#1B4FA8 55%,#2F7BEA 100%);color:#fff;border-radius:22px;padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:28px;box-shadow:0 18px 40px rgba(20,50,110,.22)}
+.hero::after{content:"";position:absolute;right:-60px;top:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+.brand{display:flex;flex-direction:column;gap:10px;z-index:1}
+.brand .logo{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72);font-weight:600}
+.brand .pulse{width:10px;height:10px;border-radius:50%;background:#7CF2C5;box-shadow:0 0 0 6px rgba(124,242,197,.18)}
+.brand h1{margin:0;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
+.brand .sub{color:rgba(255,255,255,.8);font-size:14px;max-width:520px}
+.brand .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;font-size:12px;color:#fff}
+.score-box{display:flex;align-items:center;gap:18px;z-index:1;flex-shrink:0}
+.score-ring{position:relative;width:150px;height:150px}
+.score-ring svg{display:block}
+.score-caption{max-width:150px}
+.score-caption .t{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.65);font-weight:600}
+.score-caption .v{font-size:17px;font-weight:700;margin-top:4px}
+.score-caption .d{font-size:12px;color:rgba(255,255,255,.7);margin-top:6px}
+.grid{display:grid;gap:14px;margin-top:18px}
+.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:1.4fr 1fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 8px 24px rgba(22,50,90,.05)}
+.card h2{margin:0 0 14px;font-size:15px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.muted{color:var(--muted)}
+.hint{color:var(--muted);font-size:12px;margin-top:2px}
+.vital{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px;box-shadow:0 6px 18px rgba(22,50,90,.04)}
+.vital .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vital .name{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.vital .value{font-size:25px;font-weight:700;line-height:1.15;margin-top:8px;letter-spacing:-.02em}
+.vital .sub{font-size:11.5px;color:var(--muted);margin-top:2px;min-height:32px}
+.state-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.bar-row{display:grid;grid-template-columns:150px 1fr 54px;align-items:center;gap:14px;padding:7px 0}
+.bar-row .label{font-weight:600;font-size:13px}
+.bar-row .note{font-size:11.5px;color:var(--muted);font-weight:400;margin-top:1px}
+.track{height:9px;border-radius:999px;background:#EDF2FA;overflow:hidden}
+.fill{height:100%;border-radius:999px}
+.bar-row .num{text-align:right;font-weight:700;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;padding:0 10px 8px 0;border-bottom:1px solid var(--line)}
+td{padding:9px 10px 9px 0;border-bottom:1px solid #F0F4FA;vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.right,th.right{text-align:right;padding-right:0}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.chip.ok{background:#E6F7F0;color:#0E7A54}
+.chip.warn{background:#FFF6E3;color:#9A6405}
+.chip.bad{background:#FDECEC;color:#B23434}
+.chip.muted{background:#EEF2F8;color:#63748B}
+.chip.info{background:#EAF1FD;color:#1D55B3}
+.chart{display:flex;align-items:flex-end;gap:6px;height:130px;padding-top:8px}
+.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+.chart .bar{width:100%;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#4C8DFF,#2368D8);min-height:3px;opacity:.9}
+.chart .bar.zero{background:#E5ECF6}
+.chart .lab{font-size:9.5px;color:var(--muted);height:12px}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:6px}
+.donut-wrap{display:flex;align-items:center;gap:18px}
+.donut-caption{font-size:12px;color:var(--muted);line-height:1.7}
+.donut-caption b{color:var(--text)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.problem{border-left:4px solid var(--warn);background:#FFFDF8;border:1px solid #F4E8CD;border-left-width:4px;border-radius:10px;padding:12px 14px;margin-bottom:9px}
+.problem.bad{border-color:#F3CCCC;border-left-color:var(--bad);background:#FFF9F9}
+.problem.info{border-color:#DCE7F8;border-left-color:var(--accent);background:#F7FAFF}
+.problem .ph{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px}
+.problem .pd{font-size:12.5px;color:#3B4A5F;margin-top:3px}
+.problem .pa{font-size:12px;color:var(--muted);margin-top:5px}
+.problem .pa b{color:var(--text)}
+ol.recs{margin:0;padding-left:20px}
+ol.recs li{padding:7px 0 7px 4px;border-bottom:1px dashed #E8EEF7;font-size:13px}
+ol.recs li:last-child{border-bottom:none}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.kv .row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #F0F4FA;font-size:13px}
+.kv .k{color:var(--muted)}
+.kv .v{text-align:right;font-weight:600;word-break:break-word}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:26px 0 12px}
+.section-title h1{font-size:20px;margin:0;letter-spacing:-.02em}
+.section-title .stamp{color:var(--muted);font-size:12px}
+.footer{margin-top:30px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.8}
+.mini{font-size:11.5px;color:var(--muted)}
+@media (max-width:980px){.g6{grid-template-columns:repeat(3,1fr)}.g3{grid-template-columns:1fr}.kv{grid-template-columns:1fr}}
+@media (max-width:680px){.hero{flex-direction:column;align-items:flex-start}.g6{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}.brand h1{font-size:23px}}
+@media print{body{background:#fff}.wrap{padding:0}.card,.vital,.hero{box-shadow:none}.card{break-inside:avoid}}
+</style></head><body><div class="wrap">
+<div class="hero">
+<div class="brand"><div class="logo"><span class="pulse"></span> МедКарта АРМ · диагностика рабочего места</div>
+<h1>ENI</h1>
+<div class="sub">Явных отклонений не обнаружено. Ниже — дополнительные наблюдения.</div>
+<div class="meta"><span class="pill">Сканирование: 03.12.2026 15:17:05</span><span class="pill">Длительность: 7 с</span><span class="pill">Локальный компьютер</span></div></div>
+<div class="score-box"><div class="score-ring"><svg width="150" height="150" viewBox="0 0 150 150">
+<circle cx="75" cy="75" r="62" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="12"></circle>
+<circle cx="75" cy="75" r="62" fill="none" stroke="#7CF2C5" stroke-width="12" stroke-linecap="round" stroke-dasharray="350.6 389.6" transform="rotate(-90 75 75)"></circle>
+<text x="75" y="80" text-anchor="middle" font-size="40" font-weight="700" fill="#FFFFFF" font-family="Segoe UI,Arial">90</text>
+<text x="75" y="100" text-anchor="middle" font-size="10" letter-spacing="2" fill="rgba(255,255,255,0.72)" font-family="Segoe UI,Arial">ИЗ 100</text>
+</svg></div><div class="score-caption"><div class="t">Индекс здоровья</div><div class="v">Хорошее состояние</div><div class="d">Обнаружено отклонений: 1</div></div></div>
+</div>
+<div class="grid g6">
+<div class="vital"><div class="top"><span class="name">Процессор</span><span class="state-dot" style="background:#159A6B"></span></div><div class="value">32%</div><div class="sub">8 ядер / 12 потоков</div></div>
+<div class="vital"><div class="top"><span class="name">Память</span><span class="state-dot" style="background:#159A6B"></span></div><div class="value">73%</div><div class="sub">4,2 из 15.7 ГБ свободно</div></div>
+<div class="vital"><div class="top"><span class="name">Диск C:</span><span class="state-dot" style="background:#159A6B"></span></div><div class="value">231,4 ГБ</div><div class="sub">свободно &#183; 49%</div></div>
+<div class="vital"><div class="top"><span class="name">Сеть</span><span class="state-dot" style="background:#159A6B"></span></div><div class="value">Онлайн</div><div class="sub">шлюз, DNS, интернет</div></div>
+<div class="vital"><div class="top"><span class="name">Службы</span><span class="state-dot" style="background:#159A6B"></span></div><div class="value">6/6</div><div class="sub">критичных служб работают</div></div>
+<div class="vital"><div class="top"><span class="name">Защита</span><span class="state-dot" style="background:#159A6B"></span></div><div class="value">Активна</div><div class="sub">брандмауэр 3/3</div></div>
+</div>
+<div class="grid g2">
+<div class="card"><h2><span class="dot"></span>Оценка подсистем</h2>
+<div class="bar-row"><div><div class="label">Процессор <span class="mini">· вес 10%</span></div><div class="note">Загрузка 32%, 8 ядер</div></div><div class="track"><div class="fill" style="width:92%;background:#159A6B"></div></div><div class="num" style="color:#159A6B">92</div></div>
+<div class="bar-row"><div><div class="label">Память <span class="mini">· вес 15%</span></div><div class="note">4,2 ГБ свободно из 15.7 ГБ</div></div><div class="track"><div class="fill" style="width:80%;background:#159A6B"></div></div><div class="num" style="color:#159A6B">80</div></div>
+<div class="bar-row"><div><div class="label">Диски <span class="mini">· вес 20%</span></div><div class="note">Свободно от 49% на дисках</div></div><div class="track"><div class="fill" style="width:100%;background:#159A6B"></div></div><div class="num" style="color:#159A6B">100</div></div>
+<div class="bar-row"><div><div class="label">Сеть <span class="mini">· вес 15%</span></div><div class="note">Сеть и интернет доступны</div></div><div class="track"><div class="fill" style="width:100%;background:#159A6B"></div></div><div class="num" style="color:#159A6B">100</div></div>
+<div class="bar-row"><div><div class="label">Службы <span class="mini">· вес 15%</span></div><div class="note">6 из 6 критичных служб работают</div></div><div class="track"><div class="fill" style="width:96%;background:#159A6B"></div></div><div class="num" style="color:#159A6B">96</div></div>
+<div class="bar-row"><div><div class="label">Безопасность <span class="mini">· вес 10%</span></div><div class="note">Защита в реальном времени включена</div></div><div class="track"><div class="fill" style="width:100%;background:#159A6B"></div></div><div class="num" style="color:#159A6B">100</div></div>
+<div class="bar-row"><div><div class="label">Система <span class="mini">· вес 10%</span></div><div class="note">Ожидает перезагрузки</div></div><div class="track"><div class="fill" style="width:70%;background:#C98207"></div></div><div class="num" style="color:#C98207">70</div></div>
+<div class="bar-row"><div><div class="label">События <span class="mini">· вес 5%</span></div><div class="note">0 критич. / 31 ошибок за 24 ч</div></div><div class="track"><div class="fill" style="width:50%;background:#D24545"></div></div><div class="num" style="color:#D24545">50</div></div>
+</div>
+<div class="card"><h2><span class="dot"></span>Дисковое пространство</h2>
+<div class="donut-wrap"><div><svg width="118" height="118" viewBox="0 0 118 118"><circle cx="59" cy="59" r="46" fill="none" stroke="#EDF2FA" stroke-width="13"></circle><circle cx="59" cy="59" r="46" fill="none" stroke="#159A6B" stroke-width="13" stroke-linecap="round" stroke-dasharray="147.4 289.0" transform="rotate(-90 59 59)"></circle><text x="59" y="58" text-anchor="middle" font-size="20" font-weight="700" fill="#16202C" font-family="Segoe UI,Arial">51%</text><text x="59" y="74" text-anchor="middle" font-size="9" fill="#63748B" font-family="Segoe UI,Arial">ЗАНЯТО</text></svg></div><div class="donut-caption">Системный диск <b>C:</b><br>Свободно <b>231,4 ГБ</b> из 475,9 ГБ<br>Файловая система: NTFS</div></div>
+<table style="margin-top:14px"><thead><tr><th>Диск</th><th>Занято</th><th class="right">Свободно</th></tr></thead><tbody>
+<tr><td><b>C:</b> <span class="mini">Локальный диск</span><div class="track" style="margin-top:5px;height:6px"><div class="fill" style="width:51%;background:#159A6B"></div></div></td><td>476 ГБ</td><td class="right">231,4 ГБ <span class="mini">(49%)</span></td></tr>
+</tbody></table>
+</div></div>
+<div class="grid g3">
+<div class="card"><h2><span class="dot"></span>События за 24 часа</h2>
+<div class="chart">
+<div class="col" title="00:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab">00</div></div>
+<div class="col" title="01:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab"></div></div>
+<div class="col" title="02:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab"></div></div>
+<div class="col" title="03:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab">03</div></div>
+<div class="col" title="04:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab"></div></div>
+<div class="col" title="05:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab"></div></div>
+<div class="col" title="06:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab">06</div></div>
+<div class="col" title="07:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab"></div></div>
+<div class="col" title="08:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab"></div></div>
+<div class="col" title="09:00 — 8 событий"><div class="bar bar" style="height:59px"></div><div class="lab">09</div></div>
+<div class="col" title="10:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab"></div></div>
+<div class="col" title="11:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab"></div></div>
+<div class="col" title="12:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab">12</div></div>
+<div class="col" title="13:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab"></div></div>
+<div class="col" title="14:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab"></div></div>
+<div class="col" title="15:00 — 14 событий"><div class="bar bar" style="height:104px"></div><div class="lab">15</div></div>
+<div class="col" title="16:00 — 3 событий"><div class="bar bar" style="height:22px"></div><div class="lab"></div></div>
+<div class="col" title="17:00 — 2 событий"><div class="bar bar" style="height:15px"></div><div class="lab"></div></div>
+<div class="col" title="18:00 — 3 событий"><div class="bar bar" style="height:22px"></div><div class="lab">18</div></div>
+<div class="col" title="19:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab"></div></div>
+<div class="col" title="20:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab"></div></div>
+<div class="col" title="21:00 — 1 событий"><div class="bar bar" style="height:7px"></div><div class="lab">21</div></div>
+<div class="col" title="22:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab"></div></div>
+<div class="col" title="23:00 — 0 событий"><div class="bar bar zero" style="height:3px"></div><div class="lab"></div></div>
+</div><div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>
+<div class="legend"><span><i style="background:#2368D8"></i>Всего: 31</span><span><i style="background:#D24545"></i>Критических: 0</span><span><i style="background:#C98207"></i>Ошибок: 31</span></div>
+<div class="mini" style="margin-top:12px">Основные источники: Microsoft-Windows-TPM-WMI (18), Microsoft-Windows-WindowsUpdateClient (6), Microsoft-Windows-BitLocker-Driver (6), Microsoft-Windows-DistributedCOM (1)</div>
+</div>
+<div class="card"><h2><span class="dot"></span>Ресурсоёмкие процессы</h2>
+<div style="padding:5px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px"><span>Memory Compression</span><b>1017 МБ</b></div><div class="track" style="height:6px;margin-top:4px"><div class="fill" style="width:100%;background:#4C8DFF"></div></div></div>
+<div style="padding:5px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px"><span>opera</span><b>554 МБ</b></div><div class="track" style="height:6px;margin-top:4px"><div class="fill" style="width:54%;background:#4C8DFF"></div></div></div>
+<div style="padding:5px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px"><span>promecefpluginhost</span><b>544 МБ</b></div><div class="track" style="height:6px;margin-top:4px"><div class="fill" style="width:53%;background:#4C8DFF"></div></div></div>
+<div style="padding:5px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px"><span>explorer</span><b>437 МБ</b></div><div class="track" style="height:6px;margin-top:4px"><div class="fill" style="width:43%;background:#4C8DFF"></div></div></div>
+<div style="padding:5px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px"><span>MsMpEng</span><b>409 МБ</b></div><div class="track" style="height:6px;margin-top:4px"><div class="fill" style="width:40%;background:#4C8DFF"></div></div></div>
+<div style="padding:5px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px"><span>opencode-cli</span><b>386 МБ</b></div><div class="track" style="height:6px;margin-top:4px"><div class="fill" style="width:38%;background:#4C8DFF"></div></div></div>
+</div>
+<div class="card"><h2><span class="dot"></span>Службы и печать</h2>
+<div class="mini" style="margin-bottom:10px">SCCM: клиент не обнаружен</div>
+<div class="mini" style="margin-bottom:10px">Печать: Spooler работает, принтеров 3, заданий в очереди 0</div>
+<table><thead><tr><th>Принтер</th><th>Порт</th><th class="right">Статус</th></tr></thead><tbody>
+<tr><td><b>Microsoft Print to PDF</b></td><td>PORTPROMPT:</td><td class="right">Normal</td></tr>
+<tr><td><b>Fax</b></td><td>SHRFAX:</td><td class="right">Normal</td></tr>
+<tr><td><b>EPSON L3250 Series</b></td><td>EP05B897:L3250 SERIES</td><td class="right">Normal</td></tr>
+</tbody></table>
+</div></div>
+<div class="grid g2">
+<div class="card"><h2><span class="dot"></span>Сеть</h2><table><tbody>
+<tr><td class="muted">Адаптер</td><td><b>Беспроводная сеть</b></td></tr>
+<tr><td class="muted">IP-адрес</td><td>172.168.11.94</td></tr>
+<tr><td class="muted">Шлюз</td><td>172.168.11.1</td></tr>
+<tr><td class="muted">DNS</td><td>172.168.11.1, 1.0.0.1</td></tr>
+<tr><td class="muted">Задержка</td><td>20 мс</td></tr>
+</tbody></table><table style="margin-top:12px"><tbody><tr><td><span class="chip ok">Норма</span></td><td><b>Шлюз по умолчанию</b><div class="hint">20 мс</div></td><td class="right">172.168.11.1</td></tr><tr><td><span class="chip ok">Норма</span></td><td><b>DNS-разрешение</b><div class="hint">Проверка имени ya.ru</div></td><td class="right">172.168.11.1, 1.0.0.1</td></tr><tr><td><span class="chip ok">Норма</span></td><td><b>Доступ в интернет</b><div class="hint">ICMP 8.8.8.8 / TCP 1.1.1.1:443</div></td><td class="right">доступен</td></tr><tr><td><span class="chip ok">Норма</span></td><td><b>Прокси-сервер</b></td><td class="right">Не используется</td></tr></tbody></table></div>
+<div class="card"><h2><span class="dot"></span>Безопасность</h2><table><tbody>
+<tr><td class="muted">Антивирус</td><td><b>Windows Defender</b></td></tr>
+<tr><td class="muted">Базы</td><td>1.463.577.0 <span class="mini">· 0 дн.</span></td></tr>
+</tbody></table><table style="margin-top:12px"><tbody><tr><td><span class="chip ok">Норма</span></td><td><b>Защитник Windows</b></td><td class="right">включён</td></tr><tr><td><span class="chip ok">Норма</span></td><td><b>Защита в реальном времени</b></td><td class="right">активна</td></tr><tr><td><span class="chip ok">Норма</span></td><td><b>Актуальность баз</b><div class="hint">Норма — не более 7 дней</div></td><td class="right">0 дн.</td></tr><tr><td><span class="chip ok">Норма</span></td><td><b>Брандмауэр Windows</b><div class="hint">Домен / частный / публичный</div></td><td class="right">3 из 3 профилей</td></tr></tbody></table></div>
+</div>
+<div class="card" style="margin-top:14px"><h2><span class="dot"></span>Службы Windows</h2><table><thead><tr><th>Служба</th><th>Запуск</th><th class="right">Состояние</th></tr></thead><tbody>
+<tr><td><b>Диспетчер печати</b> <span class="mini">Spooler</span> <span class="chip bad">критичная</span></td><td>Auto</td><td class="right"><span class="chip ok">Работает</span></td></tr>
+<tr><td><b>DNS-клиент</b> <span class="mini">Dnscache</span> <span class="chip bad">критичная</span></td><td>Auto</td><td class="right"><span class="chip ok">Работает</span></td></tr>
+<tr><td><b>DHCP-клиент</b> <span class="mini">Dhcp</span> <span class="chip bad">критичная</span></td><td>Auto</td><td class="right"><span class="chip ok">Работает</span></td></tr>
+<tr><td><b>Рабочая станция</b> <span class="mini">LanmanWorkstation</span> <span class="chip bad">критичная</span></td><td>Auto</td><td class="right"><span class="chip ok">Работает</span></td></tr>
+<tr><td><b>Инструментарий WMI</b> <span class="mini">Winmgmt</span> <span class="chip bad">критичная</span></td><td>Auto</td><td class="right"><span class="chip ok">Работает</span></td></tr>
+<tr><td><b>Журнал событий Windows</b> <span class="mini">EventLog</span> <span class="chip bad">критичная</span></td><td>Auto</td><td class="right"><span class="chip ok">Работает</span></td></tr>
+<tr><td><b>Фоновая интеллектуальная передача</b> <span class="mini">BITS</span></td><td>Auto</td><td class="right"><span class="chip ok">Работает</span></td></tr>
+<tr><td><b>Центр обновления Windows</b> <span class="mini">wuauserv</span></td><td>Manual</td><td class="right"><span class="chip warn">Остановлена</span></td></tr>
+<tr><td><b>Защитник Windows</b> <span class="mini">WinDefend</span></td><td>Auto</td><td class="right"><span class="chip ok">Работает</span></td></tr>
+<tr><td><b>SCCM-клиент</b> <span class="mini">CcmExec</span></td><td>—</td><td class="right"><span class="chip warn">Отсутствует</span></td></tr>
+<tr><td><b>Темы</b> <span class="mini">Themes</span></td><td>Auto</td><td class="right"><span class="chip ok">Работает</span></td></tr>
+<tr><td><b>Аудиосистема</b> <span class="mini">AudioSrv</span></td><td>Auto</td><td class="right"><span class="chip ok">Работает</span></td></tr>
+</tbody></table></div>
+<div class="grid g2">
+<div class="card"><h2><span class="dot"></span>Диагноз</h2>
+<div class="problem info"><div class="ph"><span class="chip info">Инфо</span>Требуется перезагрузка</div><div class="pd">Есть незавершённые обновления системы</div><div class="pa"><b>Что делать:</b> Перезагрузите компьютер, чтобы завершить установку.</div></div>
+</div>
+<div class="card"><h2><span class="dot"></span>Рецепты</h2>
+<ol class="recs">
+<li>Перезагрузите компьютер, чтобы завершить установку.</li>
+<li>Компьютер здоров. Плановое обслуживание можно проводить по расписанию.</li>
+</ol>
+</div></div>
+<div class="card" style="margin-top:14px"><h2><span class="dot"></span>Паспорт компьютера</h2><div class="kv">
+<div class="row"><span class="k">Имя компьютера</span><span class="v">ENI</span></div>
+<div class="row"><span class="k">Пользователь</span><span class="v">eni\enich</span></div>
+<div class="row"><span class="k">Домен / рабочая группа</span><span class="v">WORKGROUP</span></div>
+<div class="row"><span class="k">Производитель и модель</span><span class="v">THUNDEROBOT 911MT</span></div>
+<div class="row"><span class="k">Серийный номер</span><span class="v">Not Applicable</span></div>
+<div class="row"><span class="k">BIOS</span><span class="v">1.07.08TQLM5</span></div>
+<div class="row"><span class="k">Операционная система</span><span class="v">Майкрософт Windows 11 Домашняя &#183; 10.0.26300 (сборка 26300)</span></div>
+<div class="row"><span class="k">Разрядность</span><span class="v">64-разрядная</span></div>
+<div class="row"><span class="k">Дата установки ОС</span><span class="v">11.08.2026</span></div>
+<div class="row"><span class="k">Последняя загрузка</span><span class="v">13.11.2026 15:47</span></div>
+<div class="row"><span class="k">Время работы</span><span class="v">20 дн.</span></div>
+<div class="row"><span class="k">Процессор</span><span class="v">12th Gen Intel(R) Core(TM) i5-12450H &#183; 8 ядер / 12 потоков</span></div>
+<div class="row"><span class="k">Оперативная память</span><span class="v">15.7 ГБ &#183; свободно 4.2 ГБ</span></div>
+<div class="row"><span class="k">Сканирование</span><span class="v">03.12.2026 15:17:05</span></div>
+</div></div>
+<div class="footer">Отчёт сформирован автоматически системой «МедКарта АРМ» · 03.12.2026 15:17<br>ООО «АЛРОСА Информационные технологии» · инструмент диагностики и восстановления рабочих мест<br>Документ предназначен для специалистов технической поддержки.</div>
+</div></body></html>
